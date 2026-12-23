@@ -14,6 +14,7 @@ import net.minecraft.world.item.component.DyedItemColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
@@ -89,5 +90,10 @@ public class ModClient {
                     int phase = (int) (Math.sqrt(elapsed) * 30.0F) % 4;
                     return 0.1F + 0.2F * phase;
                 }));
+        // Only touch AccessoriesIntegration (and therefore Accessories' own classes) if Accessories is
+        // actually present; it's an optional dependency (see neoforge.mods.toml).
+        if (ModList.get().isLoaded("accessories")) {
+            event.enqueueWork(AccessoriesIntegration::registerArmorRendering);
+        }
     }
 }
