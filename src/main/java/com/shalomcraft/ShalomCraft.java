@@ -11,6 +11,7 @@ public class ShalomCraft {
         ModBlocks.BLOCKS.register(modBus);
         ModArmorMaterials.MATERIALS.register(modBus);
         ModSounds.SOUNDS.register(modBus);
+        ModDataComponents.COMPONENTS.register(modBus);
         ModItems.ITEMS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
     }

@@ -1093,5 +1093,35 @@ for block in ("ner_tamid", "torah"):
                               "conditions": [{"condition": "minecraft:survives_explosion"}],
                               "entries": [{"type": "minecraft:item", "name": "shalomcraft:" + block}]}]}, f, indent=2)
 add_tag_values(os.path.join(TAGS, "pickaxe.json"), ["shalomcraft:ner_tamid"])
+
+# ---------- Kiddush Cup: a small gold goblet that holds any liquid ----------
+def kiddush_cup_icon():
+    img = canvas()
+    px = img.load()
+    # (y, x0, x1): bands making up the goblet silhouette, widest at the rim, narrow stem, flared foot
+    bands = [(1, 4, 11), (2, 3, 12), (3, 3, 12), (4, 4, 11), (5, 5, 10), (6, 6, 9),
+             (7, 7, 8), (8, 7, 8), (9, 7, 8), (10, 7, 8),
+             (11, 6, 9), (12, 4, 11), (13, 5, 10)]
+    for y, x0, x1 in bands:
+        for x in range(x0, x1 + 1):
+            if x in (x0, x1) or y in (1, 12):
+                c = gold[0]
+            elif x <= 7:
+                c = gold[3] if y in (2, 3) else gold[2]      # light side of the bowl
+            else:
+                c = gold[1]                                    # shadow side
+            px[x, y] = c + (255,)
+    px[7, 2] = gold[0] + (255,)
+    px[8, 2] = gold[0] + (255,)                                 # dark rim line so the bowl reads as hollow
+    return img
+kiddush_cup_icon().save(os.path.join(TEX, "kiddush_cup.png"))
+item_model("kiddush_cup")
+lang["item.shalomcraft.kiddush_cup"] = "Kiddush Cup"
+lang["item.shalomcraft.kiddush_cup.filled"] = "Kiddush Cup of %s"
+write("kiddush_cup", {"type": "minecraft:crafting_shaped", "category": "misc",
+                      "pattern": ["G G", " G "],
+                      "key": {"G": it("minecraft:gold_nugget")},
+                      "result": result("shalomcraft:kiddush_cup", 1)})
+
 save_lang(lang)
-print("v0.4.0 assets done")
+print("v0.5.2 assets done")

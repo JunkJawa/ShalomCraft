@@ -3,6 +3,10 @@
 Bump `mod_version` in `gradle.properties` for every release you hand to other people.
 Install the same version on the server and on every client.
 
+## 0.5.2
+- New: Kiddush Cup. A small gold goblet, crafted from gold nuggets, that works with any liquid already in the game, not just a wine the mod doesn't have yet. Right-click a water source (or anything else that exposes a fluid — a Create tank, for instance) to fill it, right-click again to drink it down. One cup's worth at a time. No blessing effect yet; that arrives with wine, so it's just a drink for now
+- This is the first piece of the wine/Kiddush plan: the cup itself, built to hold whatever liquid shows up next, instead of being hard-coded to one drink
+
 ## 0.5.1
 - Kippah and tallit now render properly in the Accessories Hat and Cape slots: they use Accessories' built-in armor-slot renderer, so the real worn texture (and the tallit's tassel swing) shows up there instead of a floating flat icon. Accessories is an optional dependency; without it the mod behaves exactly as before, armor slots only
 - Needs Accessories 1.1.0-beta.54 or newer for 1.21.1 (what the pack already runs)
