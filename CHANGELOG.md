@@ -3,6 +3,11 @@
 Bump `mod_version` in `gradle.properties` for every release you hand to other people.
 Install the same version on the server and on every client.
 
+## 0.5.0
+- Kippah: deeper texture detail. Visible knit/crochet ribbing on the crown and band, a light to dark gradient on the gold rim instead of one flat color, a few lighter flecks so the knit does not look perfectly even. Same ribbing carried into the inventory icon
+- Tallit: the tzitzit (corner tassels) now have a small worn-model lean, not real cloth physics. They trail opposite your recent horizontal movement, like a pendulum lagging a step behind, instead of staying perfectly rigid. This only applies when worn in the chestplate slot; the Accessories cape slot still uses the default item rendering (see below)
+- Found while building this: Accessories' default renderer (used when no custom renderer is registered) floats the item's plain icon model near the slot, not the full worn armor texture. So the kippah and tallit's armor textures, old and new, only show their real detail when worn in the vanilla Hat/Cape... er, Helmet/Chestplate armor slots. A custom Accessories renderer to carry the real worn look into the Hat and Cape accessory slots is the next piece of this, not yet done
+
 ## 0.4.1
 - Kippah and tallit now fit Accessories slots: kippah in the Hat slot, tallit in the Cape slot. They still work as armor if you prefer. Note: the worn look in the Accessories slots uses the mod's default item rendering, so tell us how it looks and we will tune it
 - Visual polish: kippah and tallit icons redrawn with shading, gold rim and neckband, tassels. Worn textures gained cloth pleats, a gold neckband, a wide and thin stripe pair, and a gold crown button on the kippah

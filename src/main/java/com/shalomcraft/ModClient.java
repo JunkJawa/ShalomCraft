@@ -1,9 +1,12 @@
 package com.shalomcraft;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -12,14 +15,23 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
-/** Client only setup: dye tinting for the kippah and tallit. */
+/** Client only setup: dye tinting for the kippah and tallit, and the tallit's tassel-swing worn model. */
 @EventBusSubscriber(modid = ShalomCraft.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ModClient {
     private static final int UNDYED = 0xFFFFFF;
+    public static final ModelLayerLocation TALLIT_LAYER =
+            new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(ShalomCraft.MODID, "tallit"), "main");
+    private static TallitModel<LivingEntity> tallitModel;
+
+    @SubscribeEvent
+    public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(TALLIT_LAYER, TallitModel::createBodyLayer);
+    }
 
     /** Tints the first item layer (the cloth) by the dye colour, leaves the overlay layer alone. */
     @SubscribeEvent
@@ -39,7 +51,25 @@ public class ModClient {
             public int getDefaultDyeColor(ItemStack stack) {
                 return 0xFFFFFFFF;
             }
-        }, ModItems.KIPPAH.get(), ModItems.TALLIT.get());
+
+            @Override
+            public <T extends LivingEntity> HumanoidModel<?> getHumanoidArmorModel(
+                    T entity, ItemStack itemStack, EquipmentSlot armorSlot, HumanoidModel<?> original) {
+                if (armorSlot == EquipmentSlot.CHEST) {
+                    if (tallitModel == null) {
+                        tallitModel = new TallitModel<>(Minecraft.getInstance().getEntityModels().bakeLayer(TALLIT_LAYER));
+                    }
+                    return tallitModel;
+                }
+                return original;
+            }
+        }, ModItems.TALLIT.get());
+        event.registerItem(new IClientItemExtensions() {
+            @Override
+            public int getDefaultDyeColor(ItemStack stack) {
+                return 0xFFFFFFFF;
+            }
+        }, ModItems.KIPPAH.get());
     }
 
     /**

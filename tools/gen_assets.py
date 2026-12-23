@@ -475,12 +475,25 @@ a_base = Image.new("RGBA", (64, 32), CLEAR); a_over = Image.new("RGBA", (64, 32)
 
 # kippah: top of the head plus a three pixel band around the crown, gold trim on the lowest row
 fill(a_base, 8, 0, 15, 7)                       # top
-for k in range(8):                              # knitted crown: a ring of darker stitches that closes to the centre
+for x in range(8, 16):                          # knit ribbing: alternating columns read as a real crochet texture
+    if (x - 8) % 2 == 0:
+        for y in range(0, 8):
+            r, g, b, a = a_base.getpixel((x, y)); a_base.putpixel((x, y), (r - 9, g - 9, b - 9, a))
+for k in range(8):                              # ring of darker stitches that closes the crown toward the centre
     for (x, y) in ((8 + k, 0), (8 + k, 7), (8, k), (15, k)):
-        r, g, b, a = a_base.getpixel((x, y)); a_base.putpixel((x, y), (r - 10, g - 10, b - 10, a))
+        r, g, b, a = a_base.getpixel((x, y)); a_base.putpixel((x, y), (r - 14, g - 14, b - 14, a))
+for (x, y) in ((10, 2), (13, 2), (10, 5), (13, 5)):   # a few lighter flecks so the knit isn't perfectly even
+    r, g, b, a = a_base.getpixel((x, y)); a_base.putpixel((x, y), (min(255, r + 10), min(255, g + 10), min(255, b + 10), a))
 paint(a_over, 11, 3, 12, 4, TRIM)               # little gold button at the very top
 fill(a_base, 0, 8, 31, 9)                       # right, front, left, back sides, upper two rows
-paint(a_over, 0, 10, 31, 10, TRIM)              # trim row on the same sides
+for x in range(0, 32):                          # same ribbing continues down the band
+    if x % 2 == 0:
+        for y in (8, 9):
+            r, g, b, a = a_base.getpixel((x, y)); a_base.putpixel((x, y), (r - 9, g - 9, b - 9, a))
+for x in range(0, 32):                          # rim trim gets a light-to-dark gradient instead of one flat gold
+    rr, gg, bb, aa = TRIM
+    shade = 1.0 - 0.22 * ((x % 8) / 8.0)
+    a_over.putpixel((x, 10), (int(rr * shade), int(gg * shade), int(bb * shade), 255))
 for x in range(0, 32, 2):                       # tiny shadow dots under the trim so the rim has depth
     a_over.putpixel((x, 11), (0, 0, 0, 70))
 
@@ -548,8 +561,13 @@ def kippah_icon():
     base = shade_sprite(mask, lambda x, y: 252 - ((x - 5) ** 2 * 0.9 + (y - 6) ** 2 * 1.6) * 0.8)
     over = outline_of(mask | rim)
     op = over.load(); bp = base.load()
+    for (x, y) in mask:                          # knit ribbing on the dome, same ridge pattern as the worn texture
+        if (x - (8 - {5: 3, 6: 4, 7: 5, 8: 6, 9: 6, 10: 7}[y])) % 2 == 0:
+            r, g, b, a = bp[x, y]; bp[x, y] = (r - 8, g - 8, b - 8, a)
     for (x, y) in rim:
-        op[x, y] = TRIM if x > 1 else (166, 128, 40, 255)
+        shade = 1.0 - 0.22 * (abs(x - 8) % 4) / 4.0
+        rr, gg, bb, aa = TRIM if x > 1 else (166, 128, 40, 255)
+        op[x, y] = (int(rr * shade), int(gg * shade), int(bb * shade), aa)
     for x in range(2, 14, 3): op[x, 11] = (240, 204, 100, 255)   # a few brighter links in the rim
     for x in range(2, 14): bp[x, 12] = CLEAR; op[x, 12] = OUT if op[x, 12][3] else CLEAR
     for x in range(1, 15): op[x, 12] = OUT
