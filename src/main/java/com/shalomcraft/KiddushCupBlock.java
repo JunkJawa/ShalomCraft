@@ -8,6 +8,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -28,6 +29,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
+import org.jetbrains.annotations.Nullable;
 
 /** A placed Kiddush Cup. Shows whatever it's filled with, and will drink or trade fluids on a right click. */
 public class KiddushCupBlock extends Block implements EntityBlock {
@@ -77,6 +79,16 @@ public class KiddushCupBlock extends Block implements EntityBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new KiddushCupBlockEntity(pos, state);
+    }
+
+    /** Carries whatever the held cup was holding into the newly placed block. */
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof KiddushCupBlockEntity cup) {
+            FluidStack fluid = stack.getOrDefault(ModDataComponents.CUP_CONTENTS.get(), SimpleFluidContent.EMPTY).copy();
+            cup.setFluid(fluid);
+        }
     }
 
     /** Right click with any fluid container (a bucket, another cup) fills or drains it, same as a cauldron. */
