@@ -53,8 +53,8 @@ public class ModClient {
             }
 
             @Override
-            public <T extends LivingEntity> HumanoidModel<?> getHumanoidArmorModel(
-                    T entity, ItemStack itemStack, EquipmentSlot armorSlot, HumanoidModel<?> original) {
+            public HumanoidModel<?> getHumanoidArmorModel(
+                    LivingEntity entity, ItemStack itemStack, EquipmentSlot armorSlot, HumanoidModel<?> original) {
                 if (armorSlot == EquipmentSlot.CHEST) {
                     if (tallitModel == null) {
                         tallitModel = new TallitModel<>(Minecraft.getInstance().getEntityModels().bakeLayer(TALLIT_LAYER));
