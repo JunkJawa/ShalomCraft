@@ -18,8 +18,10 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 /** Client only setup: dye tinting for the kippah and tallit, and the tallit's tassel-swing worn model. */
 @EventBusSubscriber(modid = ShalomCraft.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -42,6 +44,18 @@ public class ModClient {
                         ? FastColor.ARGB32.opaque(DyedItemColor.getOrDefault(stack, UNDYED))
                         : -1,
                 ModItems.KIPPAH.get(), ModItems.TALLIT.get());
+    }
+
+    /** Tints the Kiddush Cup's liquid layer (tint index 0) by whatever fluid it's holding; untinted when empty. */
+    @SubscribeEvent
+    public static void blockColors(RegisterColorHandlersEvent.Block event) {
+        event.register((state, level, pos, tintIndex) -> {
+            if (tintIndex != 0 || level == null || pos == null) return -1;
+            if (!(level.getBlockEntity(pos) instanceof KiddushCupBlockEntity cup)) return -1;
+            FluidStack fluid = cup.getFluid();
+            if (fluid.isEmpty()) return -1;
+            return IClientFluidTypeExtensions.of(fluid.getFluid()).getTintColor(fluid);
+        }, ModBlocks.KIDDUSH_CUP.get(), ModBlocks.SILVER_KIDDUSH_CUP.get());
     }
 
     /** Undyed worn cloth should render white, not leather brown. */

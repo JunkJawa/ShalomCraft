@@ -104,6 +104,9 @@
   "message.shalomcraft.goat_hide_growing": "This goat's hide is still growing back.",
   "block.shalomcraft.torah": "Torah Scroll",
   "block.shalomcraft.ner_tamid": "Ner Tamid",
+  "block.shalomcraft.kiddush_cup": "Kiddush Cup",
   "item.shalomcraft.kiddush_cup": "Kiddush Cup",
-  "item.shalomcraft.kiddush_cup.filled": "Kiddush Cup of %s"
+  "block.shalomcraft.silver_kiddush_cup": "Silver Kiddush Cup",
+  "item.shalomcraft.silver_kiddush_cup": "Silver Kiddush Cup",
+  "item.shalomcraft.kiddush_cup.filled": "%s of %s"
 }

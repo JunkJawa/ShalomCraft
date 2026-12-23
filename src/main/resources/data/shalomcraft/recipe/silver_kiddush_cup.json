@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "G G",
+    " G "
+  ],
+  "key": {
+    "G": [
+      {
+        "tag": "c:nuggets/silver"
+      },
+      {
+        "item": "minecraft:iron_nugget"
+      }
+    ]
+  },
+  "result": {
+    "id": "shalomcraft:silver_kiddush_cup",
+    "count": 1
+  }
+}

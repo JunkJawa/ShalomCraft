@@ -3,6 +3,11 @@
 Bump `mod_version` in `gradle.properties` for every release you hand to other people.
 Install the same version on the server and on every client.
 
+## 0.5.3
+- New: Silver Kiddush Cup, alongside the gold one. Same cup, crafted from silver nuggets (or iron nuggets if you don't have a silver-adding mod) instead of gold
+- Kiddush Cup is now placeable. Set it down and it stands as a small cup on the ground; whatever liquid it's holding shows inside it, tinted to that fluid's real color. Right click it with any fluid container (a bucket, another cup) to fill or drain it like a tiny cauldron, or empty-handed to drink straight from it where it stands. Breaking it gives back a cup carrying whatever was still in it
+- Held-item behavior is unchanged: right-click a fluid source to fill it, right-click again to drink
+
 ## 0.5.2
 - New: Kiddush Cup. A small gold goblet, crafted from gold nuggets, that works with any liquid already in the game, not just a wine the mod doesn't have yet. Right-click a water source (or anything else that exposes a fluid — a Create tank, for instance) to fill it, right-click again to drink it down. One cup's worth at a time. No blessing effect yet; that arrives with wine, so it's just a drink for now
 - This is the first piece of the wine/Kiddush plan: the cup itself, built to hold whatever liquid shows up next, instead of being hard-coded to one drink

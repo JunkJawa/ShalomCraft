@@ -144,9 +144,11 @@ public class ModItems {
                             ResourceLocation.fromNamespaceAndPath(ShalomCraft.MODID, "pattern_item/israeli_side_stripes")),
                     new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
-    // Fillable vessels
+    // Fillable vessels, placeable
     public static final DeferredItem<Item> KIDDUSH_CUP = ITEMS.register("kiddush_cup",
-            () -> new KiddushCupItem(new Item.Properties().stacksTo(1)));
+            () -> new KiddushCupItem(ModBlocks.KIDDUSH_CUP.get(), new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> SILVER_KIDDUSH_CUP = ITEMS.register("silver_kiddush_cup",
+            () -> new KiddushCupItem(ModBlocks.SILVER_KIDDUSH_CUP.get(), new Item.Properties().stacksTo(1)));
 
     // Blocks
     public static final DeferredItem<BlockItem> MENORAH = ITEMS.registerSimpleBlockItem("menorah", ModBlocks.MENORAH);

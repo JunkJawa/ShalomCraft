@@ -1094,34 +1094,72 @@ for block in ("ner_tamid", "torah"):
                               "entries": [{"type": "minecraft:item", "name": "shalomcraft:" + block}]}]}, f, indent=2)
 add_tag_values(os.path.join(TAGS, "pickaxe.json"), ["shalomcraft:ner_tamid"])
 
-# ---------- Kiddush Cup: a small gold goblet that holds any liquid ----------
-def kiddush_cup_icon():
-    img = canvas()
-    px = img.load()
-    # (y, x0, x1): bands making up the goblet silhouette, widest at the rim, narrow stem, flared foot
-    bands = [(1, 4, 11), (2, 3, 12), (3, 3, 12), (4, 4, 11), (5, 5, 10), (6, 6, 9),
-             (7, 7, 8), (8, 7, 8), (9, 7, 8), (10, 7, 8),
-             (11, 6, 9), (12, 4, 11), (13, 5, 10)]
-    for y, x0, x1 in bands:
-        for x in range(x0, x1 + 1):
-            if x in (x0, x1) or y in (1, 12):
-                c = gold[0]
-            elif x <= 7:
-                c = gold[3] if y in (2, 3) else gold[2]      # light side of the bowl
-            else:
-                c = gold[1]                                    # shadow side
-            px[x, y] = c + (255,)
-    px[7, 2] = gold[0] + (255,)
-    px[8, 2] = gold[0] + (255,)                                 # dark rim line so the bowl reads as hollow
-    return img
-kiddush_cup_icon().save(os.path.join(TEX, "kiddush_cup.png"))
-item_model("kiddush_cup")
+# ---------- Kiddush Cup: a small placeable goblet, gold and silver, that holds any liquid ----------
+def cup_metal_texture(name, metal):
+    t = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            t.putpixel((x, y), metal[(x + y * 2) % 4] + (255,))
+    t.save(os.path.join(ASSETS, "textures", "block", name + ".png"))
+cup_metal_texture("kiddush_cup", gold)
+cup_metal_texture("silver_kiddush_cup", SILVER)
+
+liquid_tex = Image.new("RGBA", (16, 16), (255, 255, 255, 255))
+liquid_tex.save(os.path.join(ASSETS, "textures", "block", "liquid_overlay.png"))
+
+CUP_UV = [0, 0, 16, 16]
+def cup_elements():
+    # Foot, stem, a solid bowl bottom, then four thin wall segments forming an open-topped ring
+    # (not a solid block) so whatever's poured in, or the empty hollow, actually shows through the top.
+    return [cube2([4, 0, 4], [12, 2, 12], CUP_UV),       # foot
+            cube2([7, 2, 7], [9, 10, 9], CUP_UV),        # stem
+            cube2([4, 10, 4], [12, 11, 12], CUP_UV),     # bowl bottom
+            cube2([4, 11, 4], [12, 15, 5], CUP_UV),      # bowl wall: north
+            cube2([4, 11, 11], [12, 15, 12], CUP_UV),    # bowl wall: south
+            cube2([4, 11, 5], [5, 15, 11], CUP_UV),      # bowl wall: west
+            cube2([11, 11, 5], [12, 15, 11], CUP_UV)]    # bowl wall: east
+
+def cup_model(name, filled):
+    elements = cup_elements()
+    textures = {"0": f"shalomcraft:block/{name}", "particle": f"shalomcraft:block/{name}"}
+    if filled:
+        textures["1"] = "shalomcraft:block/liquid_overlay"
+        elements.append({"from": [5, 11, 5], "to": [11, 14, 11],
+                          "faces": {d: {"uv": CUP_UV, "texture": "#1", "tintindex": 0}
+                                    for d in ("north", "east", "south", "west", "up", "down")}})
+    write_model(name + ("_filled" if filled else ""), {"parent": "minecraft:block/block",
+                "textures": textures, "elements": elements})
+
+def cup_blockstate(name):
+    with open(os.path.join(ASSETS, "blockstates", name + ".json"), "w") as f:
+        json.dump({"variants": {
+            "filled=false": {"model": f"shalomcraft:block/{name}"},
+            "filled=true": {"model": f"shalomcraft:block/{name}_filled"}}}, f, indent=2)
+
+def cup_item_model(name):
+    with open(os.path.join(ASSETS, "models", "item", name + ".json"), "w") as f:
+        json.dump({"parent": f"shalomcraft:block/{name}"}, f, indent=2)
+
+for cup_name in ("kiddush_cup", "silver_kiddush_cup"):
+    cup_model(cup_name, False)
+    cup_model(cup_name, True)
+    cup_blockstate(cup_name)
+    cup_item_model(cup_name)
+
+lang["block.shalomcraft.kiddush_cup"] = "Kiddush Cup"
 lang["item.shalomcraft.kiddush_cup"] = "Kiddush Cup"
-lang["item.shalomcraft.kiddush_cup.filled"] = "Kiddush Cup of %s"
+lang["block.shalomcraft.silver_kiddush_cup"] = "Silver Kiddush Cup"
+lang["item.shalomcraft.silver_kiddush_cup"] = "Silver Kiddush Cup"
+lang["item.shalomcraft.kiddush_cup.filled"] = "%s of %s"
 write("kiddush_cup", {"type": "minecraft:crafting_shaped", "category": "misc",
                       "pattern": ["G G", " G "],
                       "key": {"G": it("minecraft:gold_nugget")},
                       "result": result("shalomcraft:kiddush_cup", 1)})
+write("silver_kiddush_cup", {"type": "minecraft:crafting_shaped", "category": "misc",
+                      "pattern": ["G G", " G "],
+                      "key": {"G": SILVER_NUGGET},
+                      "result": result("shalomcraft:silver_kiddush_cup", 1)})
+add_tag_values(os.path.join(TAGS, "pickaxe.json"), ["shalomcraft:kiddush_cup", "shalomcraft:silver_kiddush_cup"])
 
 save_lang(lang)
-print("v0.5.2 assets done")
+print("v0.5.3 assets done")

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "filled=false": {
+      "model": "shalomcraft:block/silver_kiddush_cup"
+    },
+    "filled=true": {
+      "model": "shalomcraft:block/silver_kiddush_cup_filled"
+    }
+  }
+}

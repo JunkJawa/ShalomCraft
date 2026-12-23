@@ -37,4 +37,13 @@ public class ModBlocks {
 
     public static final DeferredBlock<Block> TORAH = BLOCKS.register("torah",
             () -> new TorahBlock(BlockBehaviour.Properties.of().strength(0.4f).sound(SoundType.WOOL).noOcclusion()));
+
+    private static BlockBehaviour.Properties cupProps() {
+        return metal().noLootTable();
+    }
+
+    public static final DeferredBlock<Block> KIDDUSH_CUP = BLOCKS.register("kiddush_cup",
+            () -> new KiddushCupBlock(cupProps()));
+    public static final DeferredBlock<Block> SILVER_KIDDUSH_CUP = BLOCKS.register("silver_kiddush_cup",
+            () -> new KiddushCupBlock(cupProps()));
 }

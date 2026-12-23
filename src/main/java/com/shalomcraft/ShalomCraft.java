@@ -9,6 +9,7 @@ public class ShalomCraft {
 
     public ShalomCraft(IEventBus modBus) {
         ModBlocks.BLOCKS.register(modBus);
+        ModBlockEntities.BLOCK_ENTITIES.register(modBus);
         ModArmorMaterials.MATERIALS.register(modBus);
         ModSounds.SOUNDS.register(modBus);
         ModDataComponents.COMPONENTS.register(modBus);

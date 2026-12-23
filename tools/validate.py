@@ -10,6 +10,10 @@ blocks = set(re.findall(r'BLOCKS\.register\("([a-z_]+)"', java))
 lang = json.load(open(A + "/lang/en_us.json"))
 bad = []
 
+# Blocks that use Properties.noLootTable() and hand back their drops manually (e.g. a container
+# carrying its contents into the dropped item), so they deliberately have no loot table file.
+NO_LOOT_TABLE = {"kiddush_cup", "silver_kiddush_cup"}
+
 for f in glob.glob("src/main/resources/**/*.json", recursive=True):
     try: json.load(open(f))
     except Exception as e: bad.append(("bad json", f, str(e)))
@@ -18,7 +22,7 @@ for n in sorted(items):
     if n in blocks:
         if f"block.shalomcraft.{n}" not in lang: bad.append(("lang block", n))
         if not os.path.exists(f"{A}/blockstates/{n}.json"): bad.append(("blockstate", n))
-        if not os.path.exists(f"{D}/loot_table/blocks/{n}.json"): bad.append(("loot table", n))
+        if n not in NO_LOOT_TABLE and not os.path.exists(f"{D}/loot_table/blocks/{n}.json"): bad.append(("loot table", n))
     else:
         if f"item.shalomcraft.{n}" not in lang: bad.append(("lang item", n))
         if not os.path.exists(f"{A}/textures/item/{n}.png"): bad.append(("item texture", n))
